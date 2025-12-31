@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise 🌻🎀</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:#fffafc;
+  overflow:hidden;
+  text-align:center;
+}
+
+.screen {
+  display:none;
+  height:100vh;
+  padding:20px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active { display:flex; }
+
+h1 { font-size:2.2rem; }
+.big { font-size:2.8rem; font-weight:bold; }
+button {
+  margin-top:30px;
+  padding:12px 28px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  background:#ff7eb3;
+  color:white;
+  cursor:pointer;
+}
+
+.emojis span {
+  position:absolute;
+  font-size:2rem;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform:translateY(100vh); opacity:1; }
+  to { transform:translateY(-10vh); opacity:0; }
+}
+
+.firework {
+  font-size:3rem;
+  animation: pop 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  from { transform:scale(1); }
+  to { transform:scale(1.2); }
+}
+
+footer {
+  margin-top:30px;
+  font-size:0.9rem;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="emojis" id="emojis"></div>
+
+<div class="screen active" id="s1">
+  <h1>Want a surprise? 🌻🎀</h1>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<div class="screen" id="s2">
+  <h1>Are you sure? 👀</h1>
+  <button onclick="next(3)">Yes</button>
+</div>
+
+<div class="screen" id="s3">
+  <div class="firework">🎆🎇🎆</div>
+  <h1 class="big">Happy New Year<br>Madam Jii 😊🎀</h1>
+  <button onclick="next(4)">Next</button>
+</div>
+
+<div class="screen" id="s4">
+  <h1>Kahi tari sangu??? 😌</h1>
+  <button onclick="next(5)">Next</button>
+</div>
+
+<div class="screen" id="s5">
+  <h1>Rahuu dya madam,<br>nanter sangel 😁</h1>
+  <footer>– Adii</footer>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+const emojis = ["🌻","🎀"];
+for(let i=0;i<20;i++){
+  let e = document.createElement("span");
+  e.innerText = emojis[Math.floor(Math.random()*2)];
+  e.style.left = Math.random()*100+"vw";
+  e.style.animationDuration = (5+Math.random()*5)+"s";
+  document.getElementById("emojis").appendChild(e);
+}
+</script>
+
+</body>
+</html>
